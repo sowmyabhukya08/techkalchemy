@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Story2Screen AI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+    .card {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 24px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 700px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h2 { text-align: center; }
+    textarea, input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #ff9800;
+      color: #000;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    pre {
+      margin-top: 16px;
+      background: #111;
+      padding: 12px;
+      border-radius: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .footer { text-align: center; font-size: 12px; opacity: 0.8; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🎬 Story → Shoot-Ready Plan</h2>
+
+    <label>Story Idea</label>
+    <textarea id="story" placeholder="Enter your story idea..."></textarea>
+
+    <label>Budget (₹)</label>
+    <input type="number" id="budget" placeholder="Optional budget" />
+
+    <button onclick="generate()">Generate Plan</button>
+
+    <pre id="output">Your generated script, shots, budget plan will appear here...</pre>
+
+    <div class="footer">Story2Screen AI • Hackathon Demo</div>
+  </div>
+
+  <script>
+    async function generate() {
+      const story = document.getElementById("story").value;
+      const budget = document.getElementById("budget").value;
+
+      if (!story.trim()) {
+        alert("Please enter a story idea!");
+        return;
+      }
+
+      document.getElementById("output").innerText = "Generating shoot-ready plan... ⏳";
+
+      const res = await fetch("http://127.0.0.1:5000/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ story, budget })
+      });
+
+      const data = await res.json();
+      document.getElementById("output").innerText = data.result || "Something went wrong.";
+    }
+  </script>
+</body>
+</html>
